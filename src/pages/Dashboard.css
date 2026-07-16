@@ -1,0 +1,229 @@
+/* =========================================
+   ADMIN DASHBOARD STYLES
+   ========================================= */
+
+.dashboard-container {
+  padding: 50px;
+  max-width: 1000px;
+  margin: 0 auto;
+  font-family: sans-serif;
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333;
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+}
+
+.btn-logout {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid #555;
+  color: #ccc;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.btn-logout:hover {
+  background: #333;
+  color: white;
+}
+
+/* Layout Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Form Section */
+.form-card {
+  background: #111;
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  height: fit-content;
+}
+
+.form-card h3 {
+  margin-top: 0;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+}
+
+.event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-input, .form-textarea, .form-select {
+  padding: 10px;
+  background: #222;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  outline: 1px solid #E60000;
+  border-color: #E60000;
+}
+
+.form-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-row .form-input {
+  width: 100%;
+}
+
+/* Primary Buttons */
+.btn-submit {
+  padding: 12px;
+  background: #E60000;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.btn-submit:hover {
+  background: #cc0000;
+}
+
+.btn-submit.editing {
+  background: #007bff;
+}
+
+.btn-submit.editing:hover {
+  background: #0056b3;
+}
+
+.btn-cancel {
+  padding: 12px;
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #555;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+  margin-top: -5px;
+  transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+  background: #333;
+  color: white;
+}
+
+/* Event List Section */
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.empty-state {
+  color: #888;
+  font-style: italic;
+}
+
+.event-item {
+  background: #111;
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.event-details {
+  flex: 1;
+}
+
+.event-status {
+  color: #E60000;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.event-title {
+  margin: 8px 0 4px;
+  font-size: 18px;
+}
+
+.event-date {
+  margin: 0;
+  color: #888;
+  font-size: 14px;
+}
+
+/* Action Buttons */
+.event-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.btn-action {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.btn-action:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-action.edit {
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.btn-action.edit:hover {
+  background: rgba(0, 123, 255, 0.1);
+}
+
+.btn-action.delete {
+  border-color: #E60000;
+  color: #E60000;
+}
+
+.btn-action.delete:hover {
+  background: rgba(230, 0, 0, 0.1);
+}

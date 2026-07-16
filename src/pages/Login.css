@@ -1,0 +1,116 @@
+/* =========================================
+   LOGIN PAGE
+   ========================================= */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--color-bg);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 44px 36px;
+  text-align: center;
+}
+
+.login-card__logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.login-card__eyebrow {
+  display: inline-block;
+  color: var(--color-red);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  margin-bottom: 10px;
+}
+
+.login-card__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 28px;
+  margin: 0 0 8px;
+  color: var(--color-white);
+}
+
+.login-card__title--accent { color: var(--color-red); }
+
+.login-card__subtitle {
+  color: var(--color-gray);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.login-card__error {
+  background: rgba(229, 35, 27, 0.1);
+  border: 1px solid rgba(229, 35, 27, 0.35);
+  color: var(--color-red);
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.login-form__input {
+  padding: 12px 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-white);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-form__input::placeholder { color: var(--color-gray-dim); }
+
+.login-form__input:focus {
+  outline: none;
+  border-color: var(--color-red);
+  box-shadow: 0 0 0 3px rgba(229, 35, 27, 0.15);
+}
+
+.login-form__submit {
+  margin-top: 6px;
+  padding: 13px;
+  background: var(--color-red);
+  color: var(--color-white);
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.login-form__submit:hover:not(:disabled) {
+  background: #ff372c;
+  transform: translateY(-1px);
+}
+
+.login-form__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
