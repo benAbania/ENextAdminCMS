@@ -8,8 +8,13 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [events, setEvents] = useState([]);
   
-  // State for the Facebook Reel
   const [reelInput, setReelInput] = useState('');
+  
+  const [churchMission, setChurchMission] = useState('');
+  const [churchGoal, setChurchGoal] = useState('');
+  const [churchPurpose, setChurchPurpose] = useState('');
+  const [churchVerse1, setChurchVerse1] = useState('');
+  const [churchVerse2, setChurchVerse2] = useState('');
   
   const [editingId, setEditingId] = useState(null);
   
@@ -25,7 +30,7 @@ export default function Dashboard() {
       } else {
         setLoading(false);
         fetchEvents();
-        fetchReelSetting(); // Load the reel when dashboard opens!
+        fetchHomepageSettings(); 
       }
     };
     checkSession();
@@ -36,18 +41,23 @@ export default function Dashboard() {
     if (data) setEvents(data);
   };
 
-  // NEW: Fetch the current Reel URL from the database
-  const fetchReelSetting = async () => {
+  const fetchHomepageSettings = async () => {
     const { data } = await supabase
       .from('homepage_settings')
-      .select('fb_reel_url')
+      .select('*')
       .eq('id', 1)
       .single();
       
-    if (data) setReelInput(data.fb_reel_url);
+    if (data) {
+      setReelInput(data.fb_reel_url || '');
+      setChurchMission(data.church_mission || '');
+      setChurchGoal(data.church_goal || '');
+      setChurchPurpose(data.church_purpose || '');
+      setChurchVerse1(data.church_verse_1 || '');
+      setChurchVerse2(data.church_verse_2 || '');
+    }
   };
 
-  // NEW: Save the updated Reel URL to the database
   const updateReelUrl = async () => {
     const { error } = await supabase
       .from('homepage_settings')
@@ -58,6 +68,25 @@ export default function Dashboard() {
       alert('Error saving reel: ' + error.message);
     } else {
       alert('Reel updated successfully!');
+    }
+  };
+
+  const updateChurchDetails = async () => {
+    const { error } = await supabase
+      .from('homepage_settings')
+      .update({
+        church_mission: churchMission,
+        church_goal: churchGoal,
+        church_purpose: churchPurpose,
+        church_verse_1: churchVerse1,
+        church_verse_2: churchVerse2
+      })
+      .eq('id', 1);
+
+    if (error) {
+      alert('Error saving church details: ' + error.message);
+    } else {
+      alert('Church details updated successfully!');
     }
   };
 
@@ -132,26 +161,41 @@ export default function Dashboard() {
         <button className="btn-logout" onClick={handleLogout}>Logout</button>
       </div>
 
-      {/* NEW: Homepage Reel Control Panel */}
-      <div style={{ marginBottom: '30px', padding: '20px', background: '#1a1a1a', borderRadius: '8px', border: '1px solid #333' }}>
-        <h3 style={{ marginTop: 0, marginBottom: '15px', color: 'white' }}>Homepage Featured Reel</h3>
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <input 
-            type="text" 
-            value={reelInput} 
-            onChange={(e) => setReelInput(e.target.value)} 
-            placeholder="Paste Facebook Reel URL here..."
-            style={{ flex: 1, padding: '10px', borderRadius: '4px', border: '1px solid #444', background: '#222', color: 'white' }}
-          />
-          <button onClick={updateReelUrl} style={{ padding: '10px 20px', background: '#e50914', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>
-            Save Reel
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '30px' }}>
+        <div style={{ padding: '20px', background: '#1a1a1a', borderRadius: '8px', border: '1px solid #333' }}>
+          <h3 style={{ marginTop: 0, marginBottom: '15px', color: 'white' }}>Homepage Featured Reel</h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <input 
+              type="text" 
+              value={reelInput} 
+              onChange={(e) => setReelInput(e.target.value)} 
+              placeholder="Paste Facebook Reel URL here..."
+              style={{ padding: '10px', borderRadius: '4px', border: '1px solid #444', background: '#222', color: 'white' }}
+            />
+            <button onClick={updateReelUrl} style={{ padding: '10px 20px', background: '#e50914', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>
+              Save Reel
+            </button>
+          </div>
+        </div>
+
+        <div style={{ padding: '20px', background: '#1a1a1a', borderRadius: '8px', border: '1px solid #333', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <h3 style={{ marginTop: 0, marginBottom: '10px', color: 'white' }}>Editable Church Details</h3>
+          
+          <input type="text" value={churchMission} onChange={(e) => setChurchMission(e.target.value)} placeholder="Church Mission" className="form-input" style={{ marginBottom: 0 }} />
+          <input type="text" value={churchGoal} onChange={(e) => setChurchGoal(e.target.value)} placeholder="Church Goal" className="form-input" style={{ marginBottom: 0 }} />
+          <input type="text" value={churchPurpose} onChange={(e) => setChurchPurpose(e.target.value)} placeholder="Church Purpose" className="form-input" style={{ marginBottom: 0 }} />
+          
+          <textarea value={churchVerse1} onChange={(e) => setChurchVerse1(e.target.value)} placeholder="Declaration Content (Press Enter for new lines)" className="form-textarea" style={{ minHeight: '80px', marginBottom: 0 }} />
+          <input type="text" value={churchVerse2} onChange={(e) => setChurchVerse2(e.target.value)} placeholder="Declaration Citation (e.g. Psalm 92:12-15)" className="form-input" style={{ marginBottom: 0 }} />
+
+          <button onClick={updateChurchDetails} style={{ padding: '10px 20px', background: '#e50914', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold', marginTop: '5px' }}>
+            Save Church Details
           </button>
         </div>
       </div>
       
       <div className="dashboard-grid">
         
-        {/* FORM COLUMN */}
         <div className="form-card">
           <h3>{editingId ? 'Edit Event' : 'Add New Event'}</h3>
           
@@ -185,7 +229,6 @@ export default function Dashboard() {
           </form>
         </div>
 
-        {/* LIVE EVENTS COLUMN */}
         <div>
           <h3 style={{ marginTop: 0 }}>Live Events ({events.length})</h3>
           <div className="events-list">
